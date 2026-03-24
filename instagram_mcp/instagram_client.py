@@ -2,6 +2,8 @@
 Instagram API client for MCP server.
 """
 
+import hashlib
+import hmac
 import json
 from datetime import datetime, timedelta
 from io import BytesIO
@@ -214,8 +216,14 @@ class InstagramClient:
         if params is None:
             params = {}
 
-        # Add access token to params
+        # Add access token and appsecret_proof to params
         params["access_token"] = self.access_token
+        if self.settings.facebook_app_secret:
+            params["appsecret_proof"] = hmac.new(
+                self.settings.facebook_app_secret.encode("utf-8"),
+                self.access_token.encode("utf-8"),
+                hashlib.sha256,
+            ).hexdigest()
 
         # Check cache first for GET requests
         cache_key = self._get_cache_key(endpoint, params)
