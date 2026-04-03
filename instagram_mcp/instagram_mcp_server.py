@@ -150,7 +150,8 @@ class InstagramMCPServer:
                                 "format": "uri",
                                 "description": (
                                     "URL of the image to publish "
-                                    "(must be publicly accessible)"
+                                    "(must be publicly accessible). "
+                                    "Either image_url or video_url is required."
                                 ),
                             },
                             "video_url": {
@@ -158,7 +159,8 @@ class InstagramMCPServer:
                                 "format": "uri",
                                 "description": (
                                     "URL of the video to publish "
-                                    "(must be publicly accessible)"
+                                    "(must be publicly accessible). "
+                                    "Either image_url or video_url is required."
                                 ),
                             },
                             "caption": {
@@ -172,10 +174,6 @@ class InstagramMCPServer:
                                 ),
                             },
                         },
-                        "anyOf": [
-                            {"required": ["image_url"]},
-                            {"required": ["video_url"]},
-                        ],
                     },
                 ),
                 Tool(
