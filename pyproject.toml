@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Instagram MCP server"
 requires-python = ">=3.11"
 dependencies = [
-    "mcp>=1.0.0",
+    "mcp>=1.27.0",
     "httpx>=0.25.0",
     "requests>=2.31.0",
     "python-dotenv>=1.0.0",
